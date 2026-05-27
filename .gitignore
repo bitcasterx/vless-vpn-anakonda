@@ -1,0 +1,8 @@
+reality-server.env
+vpn-server.env
+client-configs/
+*.txt
+!templates/
+**/configs/*.txt
+**/configs/*.json
+.idea/
