@@ -77,10 +77,57 @@
 **Как подключить (Hiddify на MacBook):**
 
 1. Скачать `.dmg` или `.pkg` для macOS из последнего Release Hiddify.
-2. Установить и запустить приложение.
-3. Скопировать `vless://...` из `ИмяКлиента.txt`.
-4. **Add profile from clipboard** / **Импорт из буфера** → **Connect**.
-5. Для всего трафика: режим **TUN** или системный прокси.
+2. Установить приложение (обычно в `/Applications/Hiddify.app`).
+3. Если macOS пишет, что приложение повреждено (**App is damaged**), один раз в Терминале снять карантин Gatekeeper:
+
+```bash
+sudo xattr -rd com.apple.quarantine /Applications/Hiddify.app
+```
+
+Для **Hiddify Next** подставьте свой путь, например `/Applications/Hiddify Next.app`.
+4. Скопировать `vless://...` из `ИмяКлиента.txt`.
+5. **Add profile from clipboard** / **Импорт из буфера** → **Connect**.
+6. Для всего трафика: **Settings** → **Config Options** → **Enable TUN** (режим VPN). Для браузера без TUN достаточно **System proxy**.
+
+**Запуск с правами администратора (ошибка `failed to start background core`):**
+
+На macOS ядро Hiddify (TUN/VPN) требует прав администратора. Обычный запуск из Dock даёт ошибку **failed to start background core**.
+
+1. Полностью закрыть Hiddify: иконка в строке меню → **Exit** (не только закрыть окно).
+2. Отключить другие VPN, если включены.
+3. Запустить из Терминала:
+
+```bash
+sudo /Applications/Hiddify.app/Contents/MacOS/Hiddify
+```
+
+Если приложение называется **Hiddify Next**:
+
+```bash
+sudo "/Applications/Hiddify Next.app/Contents/MacOS/Hiddify Next"
+```
+
+4. Ввести пароль Mac, импортировать профиль при необходимости, подключиться.
+
+Официальная справка: [Enabling TUN — Hiddify](https://hiddify.com/app/How-to-use-Hiddify-app/#enabling-tun).
+
+**Ярлык без ввода команды каждый раз (Automator):**
+
+1. Открыть **Automator** → **Файл** → **Новый** → тип **Программа**.
+2. Добавить действие **Выполнить AppleScript** / **Run AppleScript**.
+3. Вставить скрипт:
+
+```applescript
+do shell script "/Applications/Hiddify.app/Contents/MacOS/Hiddify" with administrator privileges
+```
+
+4. **Файл** → **Сохранить** как `Hiddify Admin.app` в папку **Программы**.
+5. Запускать **Hiddify Admin.app** вместо обычного Hiddify (можно закрепить в Dock).
+6. При запуске один раз ввести пароль — откроется Hiddify с нужными правами.
+
+Не использовать обычный ярлык **Hiddify.app** из Dock, если нужен режим TUN/VPN.
+
+Автозапуск при входе (по желанию): **Системные настройки** → **Основные** → **Объекты входа** → добавить `Hiddify Admin.app`.
 
 ---
 
@@ -132,3 +179,4 @@ scp USER@SERVER_IP:~/client-configs/ИмяКлиента.txt ~/projects/privateR
 5. Другая сеть (Wi‑Fi / мобильный интернет).
 6. Обновить **Hiddify** / **v2rayNG** / **Streisand** до последней версии.
 7. Пересоздать клиента на сервере: `./makeNewClient.sh НовоеИмя`.
+8. **macOS + Hiddify:** ошибка `failed to start background core` — запуск через `sudo` или ярлык **Hiddify Admin** (см. раздел MacBook выше). Либо отключить **Enable TUN** и использовать **System proxy**.
