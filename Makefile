@@ -14,7 +14,7 @@ help:
 	@echo '  make vpn1   — ssh $(SSH_USER)@$(HOST_VPN1)'
 	@echo '  make vpn2   — ssh $(SSH_USER)@$(HOST_VPN2)'
 	@echo ''
-	@echo 'На сервере: ./installReality.sh, ./makeNewClient.sh Имя'
+	@echo 'На сервере: ./installVlessReality.sh, ./makeNewVlessRealityClient.sh Имя'
 
 menu:
 	@bash -c ' \

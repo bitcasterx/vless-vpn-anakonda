@@ -10,7 +10,7 @@ CONFIG_FILE="${SCRIPT_DIR}/reality-server.env"
 FORCE_OVERWRITE=false
 
 usage() {
-  echo 'Использование: ./makeNewClient.sh ИмяКлиента [--force]'
+  echo 'Использование: ./makeNewVlessRealityClient.sh ИмяКлиента [--force]'
   echo '  --force  перезаписать существующего клиента с тем же именем'
 }
 

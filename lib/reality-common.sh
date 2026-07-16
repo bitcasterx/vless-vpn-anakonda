@@ -54,7 +54,7 @@ load_reality_env() {
 
   if [[ ! -f "$config_file" ]]; then
     echo "Ошибка: не найден ${config_file}"
-    echo 'Сначала выполните ./installReality.sh на этом сервере.'
+    echo 'Сначала выполните ./installVlessReality.sh на этом сервере.'
     exit 1
   fi
 

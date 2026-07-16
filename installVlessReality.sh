@@ -234,5 +234,5 @@ save_server_config
 
 echo
 echo 'Xray с VLESS Reality установлен и запущен.'
-echo "Создайте первого клиента: ${SCRIPT_DIR}/makeNewClient.sh ИмяКлиента"
+echo "Создайте первого клиента: ${SCRIPT_DIR}/makeNewVlessRealityClient.sh ИмяКлиента"
 echo "Проверка: sudo systemctl status xray"

@@ -14,9 +14,9 @@
 cd ~
 git clone <URL-репозитория> privateRealityVpn
 cd privateRealityVpn
-chmod +x installReality.sh makeNewClient.sh revokeClient.sh listClients.sh setListenPort.sh
-./installReality.sh
-./makeNewClient.sh MyPhone
+chmod +x installVlessReality.sh makeNewVlessRealityClient.sh revokeClient.sh listClients.sh setListenPort.sh
+./installVlessReality.sh
+./makeNewVlessRealityClient.sh MyPhone
 ./listClients.sh
 ```
 
@@ -48,13 +48,13 @@ scp USER@SERVER_IP:~/client-configs/MyPhone.txt ~/projects/privateRealityVpn/
 
 | Скрипт | Назначение |
 |--------|------------|
-| `installReality.sh` | Установка Xray, ключи Reality, firewall, systemd, `reality-server.env` |
-| `makeNewClient.sh` | Новый клиент: UUID, `~/client-configs/Имя.txt` и `.json` |
+| `installVlessReality.sh` | Установка Xray, ключи Reality, firewall, systemd, `reality-server.env` |
+| `makeNewVlessRealityClient.sh` | Новый клиент: UUID, `~/client-configs/Имя.txt` и `.json` |
 | `revokeClient.sh` | Отзыв клиента по имени или `--uuid` |
 | `listClients.sh` | Список клиентов |
 | `setListenPort.sh` | Смена порта (по умолчанию 443) |
 
-Повторное имя клиента: по умолчанию **запрещено**; перезапись — `./makeNewClient.sh Имя --force`.
+Повторное имя клиента: по умолчанию **запрещено**; перезапись — `./makeNewVlessRealityClient.sh Имя --force`.
 
 ---
 
@@ -85,7 +85,7 @@ scp USER@SERVER_IP:~/client-configs/MyPhone.txt ~/projects/privateRealityVpn/
 4. Firewall: открыт TCP порта из env (обычно 443).
 5. Другая сеть (Wi‑Fi / мобильный интернет).
 6. Обновить Hiddify / v2rayNG.
-7. `./makeNewClient.sh НовоеИмя` и новый импорт.
+7. `./makeNewVlessRealityClient.sh НовоеИмя` и новый импорт.
 
 Логи: `sudo journalctl -u xray -n 50 --no-pager`
 

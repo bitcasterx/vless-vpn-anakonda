@@ -164,7 +164,7 @@ mkdir -p ~/projects/privateRealityVpn
 scp USER@SERVER_IP:~/client-configs/ИмяКлиента.txt ~/projects/privateRealityVpn/
 ```
 
-Одна ссылка = одно устройство. На второе — `./makeNewClient.sh ДругоеИмя` на сервере.
+Одна ссылка = одно устройство. На второе — `./makeNewVlessRealityClient.sh ДругоеИмя` на сервере.
 
 Не публикуйте `vless://` в открытых чатах: в ссылке UUID и параметры доступа.
 
@@ -178,5 +178,5 @@ scp USER@SERVER_IP:~/client-configs/ИмяКлиента.txt ~/projects/privateR
 4. Firewall: открыт TCP 443 (или ваш порт).
 5. Другая сеть (Wi‑Fi / мобильный интернет).
 6. Обновить **Hiddify** / **v2rayNG** / **Streisand** до последней версии.
-7. Пересоздать клиента на сервере: `./makeNewClient.sh НовоеИмя`.
+7. Пересоздать клиента на сервере: `./makeNewVlessRealityClient.sh НовоеИмя`.
 8. **macOS + Hiddify:** ошибка `failed to start background core` — запуск через `sudo` или ярлык **Hiddify Admin** (см. раздел MacBook выше). Либо отключить **Enable TUN** и использовать **System proxy**.

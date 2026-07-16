@@ -17,7 +17,7 @@ init_clients_registry "$CLIENT_REGISTRY"
 CLIENT_COUNT="$(sudo jq '.clients | length' "$CLIENT_REGISTRY")"
 
 if [[ "$CLIENT_COUNT" -eq 0 ]]; then
-  echo 'Активных клиентов нет. Создайте: ./makeNewClient.sh ИмяКлиента'
+  echo 'Активных клиентов нет. Создайте: ./makeNewVlessRealityClient.sh ИмяКлиента'
   exit 0
 fi
 
