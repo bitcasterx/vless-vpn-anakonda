@@ -86,6 +86,7 @@ scp USER@SERVER_IP:~/client-configs/MyPhone.txt ~/projects/privateRealityVpn/
 5. Другая сеть (Wi‑Fi / мобильный интернет).
 6. Обновить Hiddify / v2rayNG.
 7. `./makeNewVlessRealityClient.sh НовоеИмя` и новый импорт.
+8. Если в логах Xray: `REALITY: ... handshake did not complete successfully` при dest `www.microsoft.com` — смените Reality dest/SNI (например на `www.cloudflare.com`) и заново импортируйте ссылку с новым `sni=`.
 
 Логи: `sudo journalctl -u xray -n 50 --no-pager`
 

@@ -7,11 +7,13 @@ reality_default_listen_port() {
 }
 
 reality_default_reality_dest() {
-  echo 'www.microsoft.com:443'
+  # www.microsoft.com на Xray 26.3+ часто даёт REALITY handshake fail
+  # (TLS Certificate record > 8192). Cloudflare стабильнее.
+  echo 'www.cloudflare.com:443'
 }
 
 reality_default_reality_sni() {
-  echo 'www.microsoft.com'
+  echo 'www.cloudflare.com'
 }
 
 reality_client_subnet() {

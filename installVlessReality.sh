@@ -1,5 +1,12 @@
 #!/bin/bash
 
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+  echo 'Ошибка: не запускайте через source/.' >&2
+  echo 'Используйте: bash installVlessReality.sh' >&2
+  echo 'Иначе при ошибке закроется SSH-сессия.' >&2
+  return 1
+fi
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -206,11 +213,23 @@ echo "[*] IP: ${SERVER_IP}, порт: ${LISTEN_PORT}"
 echo "[*] Reality dest: ${REALITY_DEST}, SNI: ${REALITY_SNI}"
 echo
 
-echo iptables-persistent iptables-persistent/autosave_v4 boolean true | sudo debconf-set-selections
-echo iptables-persistent iptables-persistent/autosave_v6 boolean true | sudo debconf-set-selections
+if ! command -v apt-get >/dev/null 2>&1; then
+  echo 'Ошибка: нужен Ubuntu/Debian с apt-get.'
+  exit 1
+fi
+
 export DEBIAN_FRONTEND=noninteractive
 
 sudo apt-get update
+
+if ! command -v debconf-set-selections >/dev/null 2>&1; then
+  echo '[*] Установка debconf...'
+  sudo apt-get install -y debconf
+fi
+
+echo iptables-persistent iptables-persistent/autosave_v4 boolean true | sudo debconf-set-selections
+echo iptables-persistent iptables-persistent/autosave_v6 boolean true | sudo debconf-set-selections
+
 sudo apt-get install -y jq curl unzip uuid-runtime openssl iptables-persistent
 
 require_command jq
